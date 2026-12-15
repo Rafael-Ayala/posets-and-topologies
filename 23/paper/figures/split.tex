@@ -1,0 +1,26 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ group/.style={draw,rounded corners=3pt,minimum height=.64cm,minimum width=1.78cm,font=\small},
+ lab/.style={font=\scriptsize},rel/.style={->,shorten >=1.5pt,shorten <=1.5pt}]
+ \node[group,fill=orange!38] (c) at (2.6,1.7) {center, $c-1$};
+ \node[group,fill=blue!12] (s) at (9,1.7) {class $S$, $z_j$};
+ \node[group,fill=orange!22] (lo) at (0,0) {$\{o,x,y\}$};
+ \node[group,fill=orange!22] (mid) at (2.6,0) {$\varnothing$};
+ \node[group,fill=orange!22] (hi) at (5.2,0) {$\{v\}$};
+ \node[group,fill=blue!8] (no) at (7.8,0) {$S$};
+ \node[group,fill=blue!8] (yes) at (10.2,0) {$S\cup\{v\}$};
+ \foreach \i in {lo,mid,hi} \draw[rel] (c)--(\i);
+ \foreach \i in {no,yes} \draw[rel] (s)--(\i);
+ \node[lab] at (0,-.64) {$l$};
+ \node[lab] at (2.6,-.64) {$c-1-l-h$};
+ \node[lab] at (5.2,-.64) {$h$};
+ \node[lab] at (7.8,-.64) {$z_j-i_j$};
+ \node[lab] at (10.2,-.64) {$i_j$};
+\end{tikzpicture}
+\caption{The classes after distinguishing $v$. The center, with $v$
+removed, splits into three classes. Each of the six rim classes splits
+into two. The numbers under the boxes give their sizes. The arrows here
+indicate the division of the classes.}
+\label{fig:split}
+\end{figure}

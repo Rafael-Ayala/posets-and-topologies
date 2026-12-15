@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Rafael Ayala
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------
+
+The MIT License above covers the source code (src/), the scripts (scripts/)
+and the files in verification/ and examples/. The data files in data/ are
+licensed separately under CC-BY-4.0. See data/LICENSE.txt. The manuscript in
+paper/ is not covered by either license.
+
+Earlier work
+
+The file data/d_histograms.txt is from Rafael Ayala's posets-and-topologies-19,
+commit 704b5eab45ded166ed8fbfa4ed3de81b5eed5ee5. Its original license is
+reproduced in data/licenses/P19-DATA.txt. P(21) is due to L. Li, and P(22)
+is from the 22-point deposit. The programs for listing small orders and
+checking congruences are adapted from the 22-point deposit.
+
+Li's program for counting orders is available separately at
+https://github.com/LimLi0930/posets-and-topologies-21. It is not distributed
+here. The reference counter in src/blocks.cpp is a separate implementation.

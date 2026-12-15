@@ -1,0 +1,28 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=2pt},
+  first/.style={circle,draw,fill=blue!23,inner sep=3pt},
+  added/.style={circle,draw,fill=orange!65,inner sep=3pt},
+  rel/.style={->,thick,shorten >=2pt,shorten <=2pt},
+  lab/.style={font=\small},every label/.style={font=\small}]
+  \draw[rounded corners=5pt,gray,dashed] (4.7,-.65) rectangle (9.75,2.45);
+  \node[lab] at (7.2,-.99) {center};
+  \node[pt,label=below:$y$] (y) at (.2,0) {};
+  \node[pt,label=below:$x$] (x) at (2.55,0) {};
+  \node[pt,label=below:$v$] (v) at (5.45,0) {};
+  \node[pt,label=below:$t$] (t) at (8.87,0) {};
+  \node[first,label=above:$a$] (a) at (-.4,1.75) {};
+  \node[first,label=above:$b$] (b) at (1.36,1.75) {};
+  \node[first,label=above:$d$] (d) at (3.75,1.75) {};
+  \node[added,label=above:$w$] (w) at (6.58,1.75) {};
+  \foreach \i/\j in {y/a,y/b,x/b,x/d,v/d,v/w} \draw[rel] (\i)--(\j);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (4.05,-.52)--(-.6,-.52)
+    node[midway,below=6pt,lab] {$q=3$};
+\end{tikzpicture}
+\caption{The points above $x$ or $y$ are $a,b,d$, shown in blue. Of
+the two points above $v$, the point $d$ is already among the three.
+Only $w$ is added, giving $q(\{x,y,v\})=3+1=4$. The point $t$ is
+incomparable with all the others.}
+\label{fig:increment}
+\end{figure}

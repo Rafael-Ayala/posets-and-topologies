@@ -1,0 +1,28 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  pt/.style={circle,fill=black,inner sep=2pt},chosen/.style={circle,draw,fill=orange!80,inner sep=2.7pt},
+  rel/.style={->,thick,shorten >=2pt,shorten <=2pt},
+  title/.style={font=\small\itshape},every label/.style={font=\small}]
+  \node[title] at (1.8,2.52) {three minimal points};
+  \node[title] at (9.45,2.52) {a marked pair};
+  \node[chosen,label=below:$x$] (x) at (0,0) {};
+  \node[pt,label=below:$a$] (a) at (1.9,0) {};
+  \node[pt,label=below:$b$] (b) at (3.8,0) {};
+  \node[pt,label=above:$v$] (v) at (-.35,1.55) {};
+  \node[pt,label=above:$u$] (u) at (1.4,1.55) {};
+  \draw[rel] (x)--(v); \draw[rel] (x)--(u); \draw[rel] (a)--(u);
+  \draw[<->,thick] (4.8,.8)--(6.65,.8);
+  \node[pt,label=below:$v$] (v2) at (8.3,0) {};
+  \node[pt,label=below:$u$] (u2) at (10.6,0) {};
+  \node[chosen,label=above:$a$] (a2) at (8.3,1.55) {};
+  \node[chosen,label=above:$b$] (b2) at (10.6,1.55) {};
+  \draw[rel] (v2)--(a2); \draw[rel] (v2)--(b2); \draw[rel] (u2)--(b2);
+\end{tikzpicture}
+\caption{On deleting $x$ we have $U=\{u,v\}$ and $I=\{a,b\}$. Of the
+four possible comparisons between the two sets, only $a<u$ occurs on
+the left. The other three occur on the right, in the reverse direction.
+The distinguished point on the left and the two marked points on the
+right are shown in orange.}
+\label{fig:cut}
+\end{figure}

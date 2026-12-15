@@ -1,0 +1,23 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  cls/.style={circle,draw,fill=blue!12,minimum size=.9cm,inner sep=0pt,font=\small},
+  lab/.style={font=\scriptsize,align=center}]
+  \foreach \i in {0,...,5} \coordinate (p\i) at ({270-60*\i}:1.95);
+  \draw[gray!80,thick] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--cycle;
+  \foreach \i in {0,...,5} \node[cls] at (p\i) {$z_{\i}$};
+  \node[cls,fill=orange!55] at (0,0) {$c$};
+  \node[lab] at (0,-.74) {beside both};
+  \node[lab,below=13pt] at (p0) {below both};
+  \node[lab,above=13pt] at (p3) {above both};
+  \node[lab,left=15pt] at (p1) {below $x$, beside $y$};
+  \node[lab,left=15pt] at (p2) {above $y$, beside $x$};
+  \node[lab,right=15pt] at (p4) {above $x$, beside $y$};
+  \node[lab,right=15pt] at (p5) {below $y$, beside $x$};
+\end{tikzpicture}
+\caption{The seven classes for $x\inc y$. Here \emph{beside} means
+incomparable. The lines give the cyclic order of the six classes on the
+rim. Exchanging $x$ and $y$ reflects the hexagon in its vertical axis.
+Reversing the order interchanges opposite classes.}
+\label{fig:classes}
+\end{figure}

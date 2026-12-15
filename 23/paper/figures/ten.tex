@@ -1,0 +1,26 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ pt/.style={circle,fill=black,inner sep=2pt},
+ chosen/.style={circle,draw,fill=orange!80,inner sep=2.5pt},
+ rel/.style={->,thick,shorten >=2pt,shorten <=2pt},
+ lab/.style={font=\scriptsize},every label/.style={font=\small}]
+ \node[chosen,label=left:$v$] at (-.54,.6) {};
+ \node[pt,label=right:$w$] at (.54,.6) {};
+ \node[chosen,label=left:$v$] (v) at (4.7,.04) {};
+ \node[pt,label=right:$w$] (w) at (4.7,1.1) {};
+ \draw[rel] (v)--(w);
+ \node[pt,label=left:$w$] (w2) at (9.15,.04) {};
+ \node[chosen,label=right:$v$] (v2) at (9.15,1.1) {};
+ \draw[rel] (w2)--(v2);
+ \node[lab] at (0,-.55) {$\varnothing,\ \{v\},\ \{w\},\ \{v,w\}$};
+ \node[lab] at (4.7,-.55) {$\varnothing,\ \{v\},\ \{v,w\}$};
+ \node[lab] at (9.15,-.55) {$\varnothing,\ \{w\},\ \{v,w\}$};
+ \foreach \x/\k in {0/4,4.7/3,9.15/3} \node at (\x,-1.12) {$\k$};
+ \foreach \x in {2.44,6.94} \draw[gray!60] (\x,-1.45)--(\x,1.45);
+\end{tikzpicture}
+\caption{The ten orders in the row $(2;0,0,0,0,1,0)$. Under each
+order on the center are the possible subsets of $\{v,w\}$ below $u$.
+The distinguished label $v$ is shown in orange.}
+\label{fig:ten}
+\end{figure}

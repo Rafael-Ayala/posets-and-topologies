@@ -1,0 +1,25 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  block/.style={draw,rounded corners=4pt,minimum width=1.15cm,minimum height=.56cm,font=\small},
+  ab/.style={block,fill=orange!35},c/.style={block,fill=blue!12},
+  rel/.style={->,thick,shorten >=2pt,shorten <=2pt},lab/.style={font=\small}]
+  \node[ab] (a) at (0,0) {$a,b$};
+  \node[c] (b) at (0,1.16) {$c$};
+  \draw[rel] (a)--(b);
+  \node[lab] at (0,-.78) {$\{a,b\}$};
+  \node[c] (c) at (4.4,0) {$c$};
+  \node[ab] (d) at (4.4,1.16) {$a,b$};
+  \draw[rel] (c)--(d);
+  \node[lab] at (4.4,-.78) {$\{c\}$};
+  \node[ab] at (8.0,.58) {$a,b$};
+  \node[c] at (9.6,.58) {$c$};
+  \node[lab] at (8.8,-.78) {$\{a,b\},\,\{c\}$};
+  \foreach \i in {2.2,6.6} \draw[gray!55] (\i,-1.04)--(\i,1.52);
+\end{tikzpicture}
+\caption{The three orders on the blocks $\{a,b\}$ and $\{c\}$. An arrow
+goes from the smaller point to the larger one. Under each order are its
+open sets other than $\varnothing$ and $\{a,b,c\}$. The first gives the
+topology at the beginning of the paper.}
+\label{fig:blocks}
+\end{figure}

@@ -1,0 +1,26 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.72cm,
+  lab/.style={font=\scriptsize},desc/.style={font=\small}]
+  \foreach \k in {1,...,23}{
+    \pgfmathtruncatemacro{\x}{\k-1}
+    \ifnum\k<3 \def\paint{gray!16}\else
+      \ifnum\k<8 \def\paint{orange!42}\else\def\paint{blue!13}\fi
+    \fi
+    \fill[\paint] (\x,0) rectangle (\k,1);
+    \ifnum\k=8 \fill[orange!42] (7,0)--(7,1)--(8,1)--cycle;\fi
+    \draw[thin] (\x,0) rectangle (\k,1);
+    \node[lab] at (\x+.5,.5) {$\k$};
+  }
+  \draw[decorate,decoration={brace,amplitude=4pt}] (0,1.1)--(1.98,1.1)
+    node[midway,above=5pt,desc] {$P(22)$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (2.02,1.1)--(8,1.1)
+    node[midway,above=5pt,desc] {$A_2(22),\ldots,A_7(22)$};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (23,-.1)--(7,-.1)
+    node[midway,below=5pt,desc] {$G(15,8),\,G(14,9),\,\ldots,\,G(0,23)$};
+\end{tikzpicture}
+\caption{The twenty-three summands of $P(23)$, numbered by the number
+of minimal points. The two counts meet at $8$. The same summand is
+obtained from $A_7(22)$ and from $G(15,8)$ and the summands to its right.}
+\label{fig:layers}
+\end{figure}

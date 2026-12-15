@@ -1,0 +1,1158 @@
+\documentclass[11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\relax\fi
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Keep an illustration with the paragraph that first introduces it.
+\newenvironment{illustration}
+  {\par\smallskip\noindent\begin{minipage}{\linewidth}\setlength{\intextsep}{8pt}}
+  {\end{minipage}\par}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Pthree}{612{,}405{,}631{,}452{,}327{,}157{,}459{,}081{,}235{,}576{,}047{,}468{,}223{,}084{,}104{,}342{,}818{,}019}
+\newcommand{\Tthree}{630{,}829{,}402{,}956{,}356{,}300{,}539{,}326{,}213{,}325{,}419{,}947{,}169{,}273{,}493{,}473{,}243{,}744}
+\newcommand{\topoffset}{18{,}423{,}771{,}504{,}029{,}143{,}080{,}244{,}977{,}749{,}372{,}478{,}946{,}189{,}389{,}130{,}425{,}725}
+\newcommand{\bn}[2]{\binom{#1}{#2}}
+\newcommand{\opp}{^{\rm op}}
+\newcommand{\inc}{\mathrel{\Vert}}
+\hypersetup{pdfauthor={Rafael Ayala},pdftitle={The number of labeled partial orders and topologies on 23 points}}
+
+\title{\bf The number of labeled partial orders and topologies on 23 points}
+\author{Rafael Ayala}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The number of partial orders, or equivalently of $T_0$ topologies, on a
+labeled set of twenty-three points is
+\[
+ P(23)=\Pthree.
+\]
+The number of topologies on the same set is
+\[
+ T(23)=\Tthree.
+\]
+We count the orders separately for each number of minimal points. The
+case of seven minimal points requires the number of ways of choosing six
+pairwise incomparable points in the orders on twenty-two points. In our
+calculation of $P(22)$ we needed to choose only five. For five points it
+suffices to know, for each incomparable pair, how the remaining points
+compare with the two members of the pair. We show why a formula of this
+kind for an individual order stops at five points. To go further we
+distinguish one of the points incomparable with both members of the pair
+and count how many of the others lie above it. Keeping this count when
+evaluating the table of pairs gives the totals for six and seven
+incomparable points. We thus obtain the number of orders with eight
+minimal points in two ways, the second using only the orders on at most
+fifteen points. We give the table of $20{,}073$ rows and check the result
+against congruences obtained from the counts on fewer points.
+\end{abstract}
+
+\section{Introduction}
+
+Consider the three subsets
+\[
+ \varnothing,\quad \{a,b\},\quad \{a,b,c\}
+\]
+of a set of three points. They form a topology. The point $c$ can be
+distinguished from either $a$ or $b$ by an open set, whereas $a$ and $b$
+belong to exactly the same open sets. If we regard these two points as
+one, the open sets are the empty set, the singleton consisting of the
+point $\{a,b\}$, and the whole of the resulting two-point set.
+
+A topology on a finite set $X$ is a family of subsets, called open
+sets, which contains $\varnothing$ and $X$ and is closed under unions and
+finite intersections. It is $T_0$ if, for each pair of distinct points,
+there is an open set containing just one of the two. In a $T_0$ topology
+put $x\leq y$ if every open set containing $y$ contains $x$. This is a
+partial order. Conversely, given a partial order, take as open sets all
+the \emph{downward closed} subsets, those containing with every point
+all the points below it. The two constructions are inverse. Indeed, the
+intersection of the open sets containing $y$ is open, since $X$ is finite,
+and consists of the points $x\leq y$. Every downward closed subset is the
+union of these smallest open sets for its members.
+
+In any finite topology, group together the points belonging to the same
+open sets. The blocks carry a $T_0$ topology, and the open sets of the
+original topology are recovered by taking unions of blocks. For the
+partition $\{\{a,b\},\{c\}\}$ there are three possible orders on the
+blocks, as shown in Figure~\ref{fig:blocks}.
+
+\input{figures/blocks}
+
+Write $P(n)$ for the number of partial orders on $n$ labeled points and
+$T(n)$ for the number of topologies. There are three choices of the block
+of size two in the example. The partition into singletons gives $P(3)=19$
+topologies and the partition into one block gives one more. Thus
+$T(3)=19+3\cdot3+1=29$. In general, writing $S(n,k)$ for the number
+of partitions of the $n$ points into $k$ nonempty blocks, we have
+\begin{equation}\label{eq:stirling}
+ T(n)=\sum_{k=0}^n S(n,k)P(k).
+\end{equation}
+The sequences $P(n)$ and $T(n)$ are respectively \texttt{A001035} and
+\texttt{A000798} of the On-Line Encyclopedia of Integer
+Sequences~\cite{OEIS}. We take $P(0)=T(0)=1$.
+
+Ern\'e and Stege~\cite{ErneStege} expressed the labeled counts in terms
+of sums over smaller partially ordered sets, or \emph{posets}. The
+enumerations of Heitzig and Reinhold~\cite{HeitzigReinhold} and of
+Brinkmann and McKay~\cite{BrinkmannMcKay} gave the labeled counts through
+eighteen points. Our computations of $P(19)$ and $P(20)$ used the
+posets on at most fifteen points~\cite{Ayala19,Ayala20}. Jo~\cite{Jo20}
+also obtained $P(20)$ independently. Li~\cite{Li21} determined $P(21)$
+by fixing two incomparable points and tabulating the ways the remaining
+points compare with them. We used his method for $P(22)$~\cite{Ayala22}.
+
+What changes on going from twenty-two to twenty-three points? When
+we divide five or fewer points into two nonempty parts, the smaller
+part has at most two members. With six points we can have three on each
+side. We shall see where this division occurs and how to treat it by
+keeping one further count in Li's table.
+
+\section{Method}\label{sec:method}
+
+\subsection{The number of minimal points}
+
+A point of a poset is \emph{minimal} if there is no point strictly below
+it. Let $L(N,k)$ be the number of posets on $N$ labeled points with
+exactly $k$ minimal points. On three points, if there is a unique minimal
+point, it lies below both of the other points. We can choose it in three
+ways and order the other two points in three ways. If there are two
+minimal points, the third lies above the first, the second, or both.
+There are again nine possibilities. Finally all three points can be
+minimal in just one order. This gives $P(3)=9+9+1=19$.
+
+Two distinct points are \emph{incomparable} if neither is below the
+other. A set of pairwise incomparable points is an \emph{antichain}.
+Write $a_m(Q)$ for the number of antichains of size $m$ of the poset
+$Q$, and put
+\[
+ A_m(n)=\sum_{Q}a_m(Q),
+\]
+where the sum runs over all posets on a fixed set of $n$ labels. The
+minimal points form an antichain. Li's correspondence~\cite{Li21}
+relates the two counts on sets differing in size by one,
+\begin{equation}\label{eq:marked}
+ k L(N,k)=N A_{k-1}(N-1),\qquad 1\leq k\leq N.
+\end{equation}
+
+To see this, distinguish a minimal point $x$. Let $U$ consist of the
+points strictly above $x$ and $I$ of the remaining points other than
+$x$. A comparison between the two sets can only go from $I$ to $U$.
+Delete $x$, leave both sets internally ordered as before, and put
+$u<i$ for $u\in U$, $i\in I$ precisely when the two were incomparable.
+These are all the new comparisons between the sets.
+Figure~\ref{fig:cut} shows an example.
+
+\input{figures/cut}
+
+This gives an order. For instance, if $u'<u<i$ in the new relation, a
+comparison $i<u'$ in the old one would have implied $i<u$. Hence $u'<i$
+in the new relation. The other mixed case, $u<i<i'$, follows in the same
+way. Mark the minimal points of $I$. They are exactly the other $k-1$
+minimal points of the original order. Conversely, given the marked
+antichain, $I$ consists of its points and all points above them. The
+remaining points form $U$. The same change across the two sets restores
+the old comparisons, and we put the deleted label $x$ below $U$.
+This proves~\eqref{eq:marked}, since there are $k$ choices of the mark
+on one side and $N$ choices of the deleted label on the other.
+
+For example, on three points there are $21$ incomparable pairs in all.
+The three orders with a single point below two incomparable points and
+their three reverses give six pairs. The six orders with just one
+comparison give twelve pairs, and the order without comparisons gives
+three. Equation~\eqref{eq:marked} therefore gives
+$L(4,3)=4\cdot21/3=28$. Since $A_0(n)=P(n)$ and $A_1(n)=nP(n)$,
+\[
+ P(4)=4\cdot19+\bn42\,19+28+1=219.
+\]
+
+For large $k$ it is convenient to use a different count. If $d(Q)$ is
+the number of downward closed subsets of $Q$, including the empty set,
+write $G(m,k)=\sum_Q d(Q)^k$ over the posets on $m$ points. Then
+\begin{equation}\label{eq:ideal}
+ \bn Nk G(N-k,k)=\sum_{j=k}^N\bn jk L(N,j).
+\end{equation}
+Indeed, prescribe $k$ minimal points, allowing others to be minimal too.
+For each of the prescribed points choose independently the subset of the
+remaining poset lying above it. Such a subset must be closed upwards and
+any such choice is possible. There are $d(Q)$ choices by taking
+complements. An order with $j$ minimal points has been counted $\bn jk$
+times. This is the form of the Ern\'e--Stege count~\cite{ErneStege}
+that we use.
+
+On three points, prescribing two minimal labels gives two choices for
+each, according as the remaining point lies above it or does not.
+Consequently $3\cdot2^2=L(3,2)+3L(3,3)$, giving $L(3,2)=9$ as before.
+In general we start with $L(N,N)=1$ and solve~\eqref{eq:ideal} in
+decreasing order of $k$.
+
+\input{figures/layers}
+
+For $N=23$ the distributions of $d(Q)$ obtained for the nineteen-point
+calculation~\cite{data19} suffice as far down as $k=8$, since $23-8=15$.
+The first two values of $L(23,k)$ follow from $P(22)$. We are left with
+$A_2(22),\ldots,A_6(22)$. We also compute $A_7(22)$, which gives
+$L(23,8)$ a second time.
+
+\subsection{How many points have to be distinguished?}
+
+Suppose we want to count antichains of six points in a given poset.
+First take the poset on the left of Figure~\ref{fig:matching}. There
+are only three comparisons, $x_1<y_1$, $x_2<y_2$ and $x_3<y_3$.
+To count the six-element antichains we start with the one set of six,
+subtract one for each comparison it contains, add one for each pair of
+comparisons and subtract one for the three together. The answer is
+$1-3+3-1=0$. Omitting the last term would give one.
+
+\input{figures/matching}
+
+The same example shows that the difficulty with six points cannot be
+removed simply by choosing different weights for the pairs. Allow each
+of the three comparisons to be present or absent, independently. Give
+each of the eight posets the sign $(-1)^j$ if it has $j$ comparisons.
+Fix any two points. At least one of the three comparisons has neither
+endpoint among the two. Changing that comparison leaves unchanged
+everything that can be seen from the two chosen points, and reverses
+the sign. Thus any sum of contributions of this kind has signed sum
+zero over the eight posets. The number of six-element antichains has
+signed sum one, since only the poset without comparisons contributes.
+
+Here is the general statement. By the comparisons at a set $R$ we
+mean all comparisons with at least one endpoint in $R$, including the
+information that a pair is incomparable. We allow the contribution of
+$R$ to depend on the labels themselves. For instance it may distinguish
+two points which compare in the same way with all members of $R$.
+
+\begin{proposition}\label{prop:local}
+For $0\le m\le n$, the number $a_m(Q)$ of antichains of size $m$ in
+every poset $Q$ on $n$ points can be written as a sum over sets of at
+most $k$ points, each summand depending only on the comparisons at that
+set, if and only if $m\le 2k+1$.
+\end{proposition}
+
+For the necessity, take $k+1$ disjoint pairs as in the example, leaving
+the other points isolated. Suppose $m\ge 2k+2$. The signed sum of each
+proposed summand vanishes as before. For a fixed $m$-set, the signed sum
+of its antichain indicator also vanishes if the set omits any endpoint,
+since the corresponding comparison may be changed freely. If the set
+contains all the endpoints, only the choice of no comparisons contributes.
+The signed sum of $a_m$ is therefore
+$\bn{n-2k-2}{m-2k-2}>0$. This proves necessity. We prove sufficiency
+next, giving the expression used in the computation.
+
+The distinction between an individual poset and a sum over all posets
+is important here. A formula for $A_m(n)$ can make use of cancellations
+between different posets. The proposition places no restriction on such
+a formula.
+
+\subsection{Counting the antichains of one poset}
+
+For a set $S$ of points of $Q$ let $U(S)$ consist of the points strictly
+above at least one member of $S$, and put $q(S)=|U(S)|$. Similarly let
+$p(S)$ count the points strictly below at least one member of $S$.
+For a single point $x$ we write $p_x$ and $q_x$. Thus a chain of three
+points $x<y<z$ has $q_x=2$, $q_y=1$ and $q(\{x,y\})=2$. The point $z$
+is counted only once in the last number.
+
+Let $R$ and $B$ be disjoint sets of points. Regard $R$ as the lower
+set of points in a possible list of comparisons and $B$ as the upper
+one. For the moment we impose no condition on the order within either
+set. Write $[E]=1$ or $0$ according as the assertion $E$ holds or fails,
+and put
+\begin{equation}\label{eq:h}
+ H_Q(R,B)=\sum_{S\subseteq R}(-1)^{|R|-|S|+|B|}[B\subseteq U(S)].
+\end{equation}
+For example, if $R=\{x\}$ and $B$ is nonempty, this is $(-1)^{|B|}$
+when $x$ lies below every point of $B$, and zero otherwise. If
+$R=\{x,y\}$ and $B=\{u,v\}$, it is
+\[
+ [B\subseteq U(\{x,y\})]-[B\subseteq U(\{x\})]-[B\subseteq U(\{y\})].
+\]
+It is $1$ when the only comparisons between the two sets are
+$x<u$ and $y<v$, and $-1$ when all four comparisons hold.
+
+There are two useful facts about~\eqref{eq:h}. For every $T$,
+\begin{equation}\label{eq:indicator}
+ [T\text{ is an antichain}]
+   =\sum_{\substack{R,B\subseteq T\\R\cap B=\varnothing}} H_Q(R,B).
+\end{equation}
+Also, if $Q\opp$ denotes the order obtained by reversing all the
+comparisons of $Q$, then
+\begin{equation}\label{eq:symmetric}
+ H_Q(R,B)=H_{Q\opp}(B,R).
+\end{equation}
+
+To prove~\eqref{eq:indicator}, first fix $S$ and $B$ in the sum on its
+right. The possible $R$ range from $S$ to $T\setminus B$. If these two
+sets differ, including or omitting a fixed point of their difference
+pairs off terms with opposite signs. We are left with
+\[
+ \sum_{S\subseteq T}(-1)^{|T\setminus S|}
+           [T\setminus S\subseteq U(S)].
+\]
+For an antichain only $S=T$ contributes. Otherwise take $x<y$ in $T$.
+For any contributing $S$, either $x$ is in $S$ or some point of $S$
+lies below $x$. In both cases a member of $S$ lies below $y$. We may
+therefore add $y$ to $S$ or remove it. The point $y$ and everything
+above it are already above a member of $S$ other than $y$. The terms
+cancel in pairs, proving~\eqref{eq:indicator}.
+
+For~\eqref{eq:symmetric} replace the factor
+$(-1)^{|B|}[B\subseteq U(S)]$ in~\eqref{eq:h} by
+\[
+ \sum_{\substack{D\subseteq B\\D\cap U(S)=\varnothing}}
+                  (-1)^{|B|-|D|}.
+\]
+If some point of $B$ lies outside $U(S)$ the sum is zero, and otherwise
+$D$ must be empty. The condition in the double sum now says that no
+point of $S$ is below a point of $D$. Interchanging $S$ and $D$ and
+reversing the order proves the second equality.
+
+We can now sum~\eqref{eq:indicator} over the $m$-element sets $T$.
+The two empty sets contribute $\bn nm$, and having just one of $R,B$
+empty gives zero. By~\eqref{eq:symmetric} it suffices to consider
+$r=|R|\leq |B|=b$, adding the count for the reverse order if $r<b$.
+For fixed $R,B$ there are $\bn{n-r-b}{m-r-b}$ choices of the other
+points of $T$. For fixed $R$ and $S\subseteq R$ we can choose $B$ in
+$\bn{|U(S)\setminus R|}{b}$ ways.
+
+One further cancellation is useful. Let $M$ be the set of maximal
+points of $R$. If $S$ contains a point $x$ outside $M$, choose the first
+such point in order of the labels, and a fixed $y\in M$ above it.
+Including or omitting $y$ in $S$ changes the sign and leaves $U(S)$
+unchanged. The choice of $x$ is unchanged too. We need therefore take
+only $S\subseteq M$. Now $U(S)$ misses $R$ and $M$ is an antichain.
+Conversely, once $M$ is given, the rest of $R$ consists of any
+$r-|M|$ points below at least one point of $M$.
+
+It follows that, putting
+\begin{equation}\label{eq:V}
+ V_Q(r,b)=
+ \sum_{\substack{M\ {\rm antichain}\\1\leq |M|\leq r}}
+ \bn{p(M)}{r-|M|}
+ \sum_{\varnothing\ne S\subseteq M}
+    (-1)^{r-|S|+b}\bn{q(S)}b,
+\end{equation}
+we have
+\begin{equation}\label{eq:expansion}
+ a_m(Q)=\bn nm+
+ \sum_{\substack{1\leq r\leq b\\r+b\leq m}}
+ \bn{n-r-b}{m-r-b}
+ \left(V_Q(r,b)+[r<b]V_{Q\opp}(r,b)\right).
+\end{equation}
+Every summand of~\eqref{eq:V} is determined by the comparisons at $M$,
+and $|M|\leq r\leq\lfloor m/2\rfloor$. This completes the proof of
+Proposition~\ref{prop:local}. For the three disjoint comparisons of
+Figure~\ref{fig:matching}, the nonzero terms for $m=6$ are
+$V_Q(1,1)=-3$, $V_Q(2,2)=3$ and $V_Q(3,3)=-1$, as in the example.
+
+When we sum over all posets, $Q$ and $Q\opp$ run through the same list.
+Thus we take the sum of $V_Q(r,b)$ twice for $r<b$, and once for $r=b$.
+For $m=6$ the only possibility with $|M|=3$ is $(r,b)=(3,3)$.
+For $m=7$ there is one more, $(3,4)$. In both cases
+$\bn{p(M)}{r-|M|}=1$. In particular, we need no information about the
+points below a triple at the same time as those above it. The two sums
+we shall need for $S=M$ are
+\begin{equation}\label{eq:Q}
+ Q_b=\sum_Q\ \sum_{\substack{M\ {\rm antichain}\\|M|=3}}
+        \bn{q(M)}b,\qquad b=3,4.
+\end{equation}
+The terms for proper subsets of $M$ will come from the same table as
+the terms for $|M|=1$ and $2$.
+
+\subsection{The table for a pair of incomparable points}\label{sec:rows}
+
+Distinguish two incomparable points $x,y$ in this order. A third point
+can be below, above or incomparable with $x$, and likewise with $y$.
+It cannot be below one and above the other. This gives Li's seven
+classes~\cite{Li21}. We use the same order of the classes as
+in~\cite{Ayala22}. The points incomparable with both form the
+\emph{center}, of size $c$. Write $z_0,\ldots,z_5$ for the sizes of
+the other six classes in the order of Figure~\ref{fig:classes}.
+
+\input{figures/classes}
+
+A row of the table refers to a fixed choice of the labels $x,y$ and a
+fixed assignment of each of the other $n-2$ labels to one of the seven
+classes. Write $W(c;z)$ for the number of orders with this assignment,
+where $z=(z_0,\ldots,z_5)$. Permuting the labels shows that only the
+sizes matter. The number of choices of the labels and the assignment is
+\begin{equation}\label{eq:mu}
+ \mu(c;z)=\frac{n!}{c!\,z_0!\,z_1!\cdots z_5!}.
+\end{equation}
+Indeed, the first two labels of a permutation can be taken as $x,y$,
+and the rest read off in groups of the indicated sizes. The order
+within each of the seven groups is immaterial.
+
+Since the two orders of $x,y$ give the same incomparable pair, and each
+choice of a center point gives a third point of an antichain, we have
+\begin{equation}\label{eq:li}
+ 2A_2(n)=\sum_{c,z}\mu(c;z)W(c;z),\qquad
+ 6A_3(n)=\sum_{c,z}\mu(c;z)cW(c;z).
+\end{equation}
+The sums here and below run over all ordered lists of the seven sizes
+adding to $n-2$. The factor $6$ in the second sum is the number of
+ways to choose $x$ and then $y$ from three points.
+
+\subsection{Distinguishing one point of the center}\label{sec:center}
+
+Suppose $c>0$ and fix \emph{one} label $v$ of the center. In addition
+to $W$ we record two lists of $c$ numbers each. Let $U_i$ count the
+orders in which exactly $i$ other points of the center lie above $v$,
+and $D_i$ those in which exactly $i$ lie below $v$. Thus
+\begin{equation}\label{eq:ud}
+ \sum_{i=0}^{c-1}U_i=\sum_{i=0}^{c-1}D_i=W.
+\end{equation}
+Interchanging the labels of two center points shows that the particular
+choice of $v$ does not matter.
+
+For example, take two points $v,w$ in the center and one point
+$u$ above $x$ only. The only comparison specified to hold is $x<u$.
+The point $u$ cannot lie below either $v$ or $w$, since then that
+point would be above $x$. Once $v,w$ have been ordered, the points among
+$v,w$ that lie below $u$ can form any downward closed subset.
+
+\input{figures/ten}
+
+The three possibilities in Figure~\ref{fig:ten} give $W=4+3+3=10$.
+Only the middle one has a center point above $v$, and only the last one
+has a center point below it. Thus $U=(7,3)$ and $D=(7,3)$.
+In fact with two points in the center the lists are always equal, by
+interchanging their labels. With three they can differ.
+
+To see what the lists give us, put
+\[
+ p=p(\{x,y\})=z_0+z_1+z_5,\qquad q=q(\{x,y\})=z_2+z_3+z_4.
+\]
+If $i$ center points are above $v$, then
+\begin{equation}\label{eq:increment}
+ q(\{x,y,v\})=q+i.
+\end{equation}
+Indeed, a point above $v$ cannot be below or equal to $x$ or $y$. If
+it is above either, we have already counted it. All the remaining
+points above $v$ belong to the center. This is the reason for counting
+only the points of the center above $v$.
+
+\input{figures/increment}
+
+For the class sizes in Figure~\ref{fig:increment}, there are six points
+other than $x$ and $y$. We can therefore check the row directly by
+taking the $130{,}023$ orders on these six points, inserting $x,y$ as
+prescribed and retaining those for which the relation is transitive.
+This gives
+\begin{align*}
+ W(3;0,0,1,1,1,0)&=7{,}009,\\
+ (U_0,U_1,U_2)&=(4{,}366,1{,}982,661),\\
+ (D_0,D_1,D_2)&=(4{,}368,1{,}978,663).
+\end{align*}
+Both lists sum to $7{,}009$, and $1{,}982+2\cdot661=1{,}978+2\cdot663$.
+The equality of the first moments holds in every row. Summing the
+numbers above each point of the center counts each comparable pair of
+center points once. Summing the numbers below does the same, and all
+choices of the distinguished label occur equally often.
+
+For this assignment $q=3$. The sum of $\bn{q+i}3$ for the specified
+label $v$ over the $7{,}009$ orders is
+\[
+ 4{,}366\bn33+1{,}982\bn43+661\bn53=18{,}904.
+\]
+For $\bn{q+i}4$ it is $1{,}982+5\cdot661=5{,}287$. There are three
+possible choices of $v$ and $\mu=8!/3!=6{,}720$ assignments, including
+the ordered pair. As in~\eqref{eq:li} every unordered triple occurs in
+six ways. We obtain the two sums of~\eqref{eq:Q} from
+\begin{equation}\label{eq:triple}
+ 6Q_b=\sum_{c,z}\mu(c;z)c\sum_{i=0}^{c-1}U_i(c;z)\bn{q+i}b.
+\end{equation}
+The same expression with $D_i$ and $p$ counts points below the triple.
+Reversing the order shows that the two totals agree.
+
+\subsection{Putting the terms together}\label{sec:together}
+
+It remains to express the other terms of~\eqref{eq:V} through the table.
+We give the details, since the multiplicity of a single point is
+different from that of a pair. In a row we have
+\[
+ p_x=z_0+z_1,\quad q_x=z_3+z_4,\quad
+ h_x=n-1-p_x-q_x=1+c+z_2+z_5.
+\]
+Here $h_x$ is the number of points incomparable with $x$, including
+$y$. A sum over the ordered pairs counts $x$ exactly $h_x$ times.
+Thus we divide its contribution by $h_x$. The points with $h_x=0$
+are missed altogether. If such a point has $i$ points below it and
+$j=n-1-i$ above it, it occurs
+\begin{equation}\label{eq:missing}
+ n\bn{n-1}i P(i)P(j)
+\end{equation}
+times. Choose the point itself, the $i$ points below it, and the two
+orders. Every lower point is below every upper one.
+
+For brevity let $[i,j]$ denote a unit entry in position $(i,j)$ of a
+table of frequencies. Make three tables $H_1,H_2,H_3$, initially zero.
+For each ordered row add the following entries, writing $\mu,W,U_i$
+for its values.
+\begin{align}
+ H_1&:\quad \frac{\mu W}{h_x}[p_x,q_x],\notag\\
+ H_2&:\quad \frac{\mu W}{2}\bigl([p,q]-2[p,q_x]\bigr),\label{eq:bins}\\
+ H_3&:\quad \frac{\mu c}{6}
+ \left(\sum_i U_i[0,q+i]-3W[0,q]+3W[0,q_x]\right).\notag
+\end{align}
+Complete $H_1$ by adding~\eqref{eq:missing} at each position with
+$i+j=n-1$. For $H_2$, the two choices of first point in the pair
+account for the two singletons to be subtracted. For $H_3$ there are
+three pairs to subtract and three singletons to add. Among the six
+orderings of a triple each pair occurs twice in the first two places
+and each point twice in the first place. This accounts for the two
+factors $3$. The first coordinate can be set equal to zero in $H_3$
+because $r=3$ whenever we use this table.
+
+For $1\le t\le r\le b$ and $r+b\le7$ put
+\begin{equation}\label{eq:mom}
+ v(t,r,b)=\sum_{i,j}H_t(i,j)\bn{i}{r-t}\bn jb .
+\end{equation}
+The sign of the term for $S=M$ in~\eqref{eq:V} is $(-1)^{r-t+b}$
+when $|M|=t$. The alternating signs for its proper subsets have already
+been taken into account in~\eqref{eq:bins}. Thus, for $m\le7$ and $m\le n$,
+\begin{equation}\label{eq:all}
+ A_m(n)=\bn nm P(n)+
+ \sum_{\substack{1\le t\le r\le b\\ r+b\le m}}
+ (-1)^{r-t+b}(1+[r<b])\bn{n-r-b}{m-r-b}v(t,r,b).
+\end{equation}
+In particular the terms from $H_3$ in $A_6(n)$ and $A_7(n)$ are,
+respectively,
+\[
+  -v(3,3,3)\qquad\text{and}\qquad
+  -(n-6)v(3,3,3)+2v(3,3,4).
+\]
+For $n=22$, each choice of three lower and three upper points leaves
+sixteen choices for the seventh point. The factor $2$ in the other
+term comes from reversing the order.
+
+\section{Computation}\label{sec:computation}
+
+\subsection{Equal rows}
+
+There are $\bn{26}6=230{,}230$ ordered lists of seven nonnegative
+integers with sum $20$. We need only $20{,}073$ of them. The rotations
+and reflections of the rim in Figure~\ref{fig:classes} leave $W$
+unchanged~\cite{Li21,Ayala22}. For the present calculation we must also
+know which of these changes interchange $U$ and $D$.
+
+Add a point $o$ incomparable with every point of the poset. Write
+$s(i,j)=1$ if $i<j$, $-1$ if $j<i$, and $0$ otherwise. Put
+\[
+ t(i,j,k)=s(i,j)+s(j,k)+s(k,i).
+\]
+For a skew-symmetric array with entries $0,1,-1$, the entries equal
+to $1$ describe an order precisely when every such sum belongs to
+$\{-1,0,1\}$. Indeed two successive entries equal to $1$ require the
+third to be $-1$. Conversely a sum of at least $2$ has two successive
+entries equal to $1$ in cyclic order, and a sum of at most $-2$ is
+treated in the reverse order.
+
+Choose a label $a$ and replace $s(i,j)$ by $t(a,i,j)$. All the triangle
+sums are unchanged, since the terms involving $a$ cancel. The label
+$a$ is now isolated, and making the same change with $o$ restores the
+original order. This is a convenient way of making the changes of
+distinguished point in Li's method. For rotations of finite posets see
+also Pach et al.~\cite{Pach}.
+
+The three points $o,x,y$ are pairwise incomparable. For each other
+point $u$ write down the three numbers $s(a,u)$, $a=o,x,y$, and
+subtract the least of the three from each. The resulting entries are
+zeros and ones. Identify the list with the subset of $\{o,x,y\}$ at
+which the entry is one. For example, a point below $x$ only has list
+$(0,-1,0)$ before the subtraction and $(1,0,1)$ afterwards. Its subset
+is $\{o,y\}$. The center corresponds to the empty subset and the rim
+in order to
+\begin{equation}\label{eq:rim}
+ \{o\},\quad\{o,y\},\quad\{y\},\quad
+ \{x,y\},\quad\{x\},\quad\{o,x\}.
+\end{equation}
+
+Making any one of $o,x,y$ the isolated label adds the same number to
+the three entries for a given $u$. Moreover, comparisons within the
+center are unchanged. Permuting the three labels therefore gives all
+six symmetries of the hexagon preserving the parity of the subscripts.
+Reversing the order complements every nonempty subset
+in~\eqref{eq:rim}, a shift by three places, and reverses the order
+within the center. Hence if $z'_i=z_{h+i}$ or $z'_i=z_{h-i}$, with
+subscripts taken modulo six, the new lists are $(U,D)$ for $h$ even
+and $(D,U)$ for $h$ odd. We keep the first rim in lexicographic order
+and use each distinct image just once in the sums. When two changes
+give the same image the resulting lists must agree.
+
+\subsection{Evaluating a row}
+
+We describe the counting rule used for the rows. This also explains
+why one can obtain the two lists without a separate calculation for
+each of their entries. Write $e_a(u)$ for the zero or one at position
+$a$ of the subset for $u$. Change the variable for two of the remaining
+points to
+\[
+ g(u,w)=s(u,w)+e_o(w)-e_o(u).
+\]
+Then $t(a,u,w)=g(u,w)+e_a(u)-e_a(w)$. Requiring this to be $0$, $1$
+or $-1$ for every $a$ gives three cases.
+\begin{itemize}
+\item Within the same class $g$ may take all three values.
+\item If the subset for $u$ is properly contained in that for $w$,
+then $g(u,w)$ is $0$ or $1$.
+\item If neither subset contains the other, $g(u,w)=0$.
+\end{itemize}
+For the second case there is a position where the two entries agree,
+since none of our subsets is the full set. There is also a position
+where they are $0,1$. These give the stated restriction. In the third
+case both differences $1$ and $-1$ occur.
+
+Draw an arrow $u\to w$ when the value $g(u,w)=1$ is possible. Thus
+each class has both arrows internally, the center points to every rim
+class and each even rim class points to its two neighbors. These arrows
+describe the choices of $g$. In particular they need not point in the
+direction of the original comparisons $s$. The change from $s$ to $g$
+leaves the triangle sums on the remaining points unchanged.
+
+We now use the deletion rule of~\cite{Li21}. In the graph of possible
+arrows select at most one direction of each pair. On every triangle
+of the graph the selected arrows must be transitive. Initially a pair
+with no arrow cannot be the ends of a directed path of length two,
+by inclusion of the subsets. Thus these triangle tests are precisely
+what remains to be checked.
+
+Choose a point $v$. Let $A$ and $B$ be its possible successors and
+predecessors. Choose disjoint sets $F\subseteq A$ and $E\subseteq B$
+of actual successors and predecessors. Delete $v$. Among the arrows
+remaining, remove those in the following three groups,
+\begin{equation}\label{eq:delete}
+ F\longrightarrow A\setminus F,\qquad
+ B\setminus E\longrightarrow E,\qquad
+ E\longrightarrow F .
+\end{equation}
+The first two groups are forbidden and the third is forced. For
+example, if $v<u$ has been chosen and $v<w$ has been declined, the
+choice $u<w$ would violate transitivity on the triangle. Likewise
+$u<v<w$ forces $u<w$. Only the undecided arrows enter the next count.
+We give the justification that the triangle tests on these arrows
+suffice in the Appendix.
+
+Labels of the same class are interchangeable. If $s$ labels of a class
+are available, choosing $l$ predecessors and $h$ successors has
+multiplicity $\bn sl\bn{s-l}h$. We therefore branch on sizes, dividing
+each class into at most three new classes. Each smaller graph is counted
+by the same rule. The empty graph has one choice. Separate components
+are counted independently, and an arrow on no triangle may be chosen
+or omitted independently if its reverse is absent. Repeated smaller
+graphs can be counted once.
+
+When the center is nonempty we choose $v$ in the center first. Suppose
+$l$ and $h$ of its other points are respectively below and above $v$,
+and $i_j$ of the arrows from $v$ to class $j$ on the rim are chosen.
+Multiply the count for the smaller graph by
+\begin{equation}\label{eq:mult}
+ \bn{c-1}l\bn{c-1-l}h\prod_{j=0}^5\bn{z_j}{i_j}.
+\end{equation}
+Add the result to $W$, to $U_h$ and to $D_l$. This last operation
+is the change needed in evaluating a row for the twenty-three-point
+calculation. There are $\bn{c+1}2\prod_j(z_j+1)$ choices of the sizes
+at this step. For $c=0$ there is only $W$ to find.
+
+\subsection{Using smaller rows more than once}
+
+Consider first a row with $c>0$ and at most two occupied rim classes,
+neither adjacent to the other. Give the two classes sizes $f,g$,
+allowing zeros. If the numbers chosen from them are $i,j$, the count
+to multiply by~\eqref{eq:mult} is the ordinary entry
+\begin{equation}\label{eq:old}
+ W(c-1-l-h\,;\,l,f-i,i,h,j,g-j)
+\end{equation}
+of the preceding table. In particular this uses no list $U$ or $D$
+from that table.
+
+To see this, after the deletion the $l$ points have arrows going out
+only to the remaining $c-1-l-h$ center points and the two unchosen
+groups. Reverse this cut, replacing each possible crossing arrow by
+the opposite arrow with the opposite choice, selected for unselected
+and conversely. A triangle crossing the cut has two crossing pairs.
+The two changes to its signed sum cancel. The remaining center now
+points to every group. The $h$ points point to the two chosen groups,
+and each unchosen group points to its chosen group and to the $l$
+points. These are exactly the six rim classes in~\eqref{eq:old}, with
+the arrows from odd to even positions. A shift by one place restores
+the other convention. This gives $200$ rows, including both lists, from
+the table of~\cite{Ayala22}.
+
+For arbitrary rows we can make use of a further symmetry. Regard $v$
+as a fourth distinguished label, together with $o,x,y$. The four
+labels are pairwise incomparable in the original order. There are now
+fifteen classes, one for each proper subset of the four labels. A rim
+class $S$ splits into $S$ and $S\cup\{v\}$. The $l$ points below $v$
+give the subset $\{o,x,y\}$, the $h$ above it give $\{v\}$, and the
+others in the center give the empty subset. The argument
+of~\eqref{eq:rim} applies unchanged. Reordering the four labels and
+complementing the nonempty subsets gives up to $2\cdot4!=48$ lists
+with the same count. In this way terms arising even in different
+rows can use the same number.
+
+\input{figures/split}
+
+\subsection{Obtaining entries from sums of entries}\label{sec:recovery}
+
+There is a second use for the two lists in~\eqref{eq:ud}. Suppose we
+have evaluated a row by counting the choices of the comparisons at
+$v$, and have also evaluated, separately, some of the smaller counts
+of Figure~\ref{fig:split}. If just one distinct count is missing from
+the sum for $U_i$, we can obtain it by subtraction and division by its
+multiplicity. We can then use it in any of the other sums. The same
+applies to $D_i$ and to $W$.
+
+For instance, in Figure~\ref{fig:ten}, suppose we are given $U_0=7$
+and the four possibilities when $v$ and $w$ are incomparable. We can
+deduce that there are $7-4=3$ possibilities when $w<v$, although we
+have not used $W$ or $U_1$. In the calculation we also use sums over
+parts of a row, with the same restriction on the choices in the sum
+and in its individual terms.
+
+We divided the $20{,}073$ rows into $41{,}853$ parts. In $8{,}390$ of
+the parts more than one subdivision gave the same result. The
+successive subtractions gave $1{,}216$ counts, of which $724$ were
+needed at that stage to complete the table. All these counts were withheld
+when repeating the subtractions. Direct evaluations were also available
+for $383$ of them and agreed in all cases.
+
+The last unknown number occurred in two rows. It can be obtained
+using only the fact that the number of ways of marking a point of a
+poset on $22$ labels is $22P(22)$. Summing the first line
+of~\eqref{eq:bins} and adding~\eqref{eq:missing} gives, for any $n$,
+\begin{equation}\label{eq:one}
+ \sum_{c,z}\frac{\mu(c;z)W(c;z)}{h_x}
+ = n\left(P(n)-\sum_{i=0}^{n-1}\bn{n-1}i P(i)P(n-1-i)\right).
+\end{equation}
+In the row $(8;0,1,2,4,4,1)$ the multiplicity of $X$ is $112$. In the
+row $(8;0,1,3,3,4,1)$ it is $84$. In each row the term contributes to
+$W,U_1$ and $D_0$. Multiplying~\eqref{eq:one} by the least common
+multiple of $1,\ldots,21$ and collecting terms gives
+{\small\begin{align*}
+ 1169414780330835118080000\,X
+   &=766631540327209707294440398030836700205481930301440000,\\
+ X &=655568540112281300153278888468.
+\end{align*}}
+The two partial rows, with these terms omitted, are included with the
+data. Since~\eqref{eq:one} was used to complete them, we do not count
+it again as a check on the result.
+
+\section{Validation}\label{sec:validation}
+
+\paragraph{Small orders.}
+We listed all the posets on at most six points and compared
+\eqref{eq:expansion} with the direct count of the antichains of each
+size in each poset. On six points the seven totals, starting with
+the empty antichain, are
+\[
+ 130{,}023,\quad780{,}138,\quad861{,}885,\quad256{,}380,\quad
+ 20{,}745,\quad378,\quad1.
+\]
+For example, $A_5(6)=378$ gives $L(7,6)=7\cdot378/6=441$. All the
+totals together give $P(7)=6{,}129{,}859$. We also counted the posets
+directly starting from a single class containing all the labels and
+compared the results with those from the tables for zero through
+thirteen free labels. The two counts agree for $P(3),\ldots,P(16)$.
+
+\paragraph{The table.}
+The sum of the multiplicities~\eqref{eq:mu} over the distinct ordered
+images is $22\cdot21\cdot7^{20}$, since each of the twenty remaining
+labels can be put into any of seven classes. The sums and first moments
+of the two lists agree in every nonempty center. On summing over the
+rows we obtained the same distribution of the number of points above
+a triple as of the number below it.
+
+The first two weights~\eqref{eq:li} and Li's weight for four
+points~\cite{Li21,Ayala22},
+\[
+ 12 A_4(n)=\sum_{c,z}\mu W
+  \left(2\bn{z_0}2-z_0c-2z_0z_3+\bn c2\right),
+\]
+give the same three totals as~\eqref{eq:all}. There is another check
+using~\eqref{eq:triple} with $b=1$. On adjoining a fourth point to a
+triple it may be above a member, below a member or incomparable with
+all three. The first two cases cannot occur together. The last gives
+an antichain of size four in four ways. Hence
+\[
+ 2Q_1=(n-3)A_3(n)-4A_4(n).
+\]
+This equality holds as well.
+
+\paragraph{Eight minimal points.}
+The calculation from the table gives $23A_7(22)/8$. Starting instead
+with the distribution of the number of downward closed sets on at most
+fifteen points gives
+\[
+ \bn{23}8G(15,8)-\sum_{j=9}^{23}\bn j8 L(23,j).
+\]
+Both give
+\[
+ L(23,8)=16715714207454060328875423806904298727798804572362126.
+\]
+This comparison uses the entries $U_i$ through the fourth binomial
+moment. In particular it tests a term that is absent from $A_6(22)$.
+
+\paragraph{Congruences.}
+We used Tuffal's congruence~\cite[Corollary~4.15]{Tuffal} for the
+signed Stirling numbers of the first kind $s(n,k)$,
+\[
+ \sum_{k=0}^n s(n,k)P(k)\equiv0
+       \pmod{n!/\lfloor n/2\rfloor!}.
+\]
+Since $s(n,n)=1$, all the numbers needed to predict the residue are
+known before calculating $P(n)$.
+
+For three further tests take $e$ disjoint cycles of prime length $p$
+on the labels. Let $f_j$ be the number of posets fixed by the product
+of $j$ such cycles. The sum of the numbers of fixed posets over the
+group of order $p^e$ generated by the cycles is divisible by $p^e$,
+since each orbit contributes $p^e$. Count its elements according to the
+number of cycles raised to a nonzero power. This gives
+\begin{equation}\label{eq:cycles}
+ P(n)\equiv-\sum_{j=1}^e\bn ej(p-1)^j f_j\pmod{p^e}.
+\end{equation}
+
+The points in a cycle are incomparable and compare alike with any
+fixed label. Contracting one cycle gives $f_1=P(n-p+1)$. For two
+cycles put $a=n-2(p-1)$. Then
+\begin{equation}\label{eq:two}
+ f_2=P(a)+(2^p-2)G(a-1,1).
+\end{equation}
+Indeed, if the two contracted points are comparable, the comparisons
+between their cycles are specified by a nonempty set of differences
+of the subscripts modulo $p$. With a point strictly between them every
+difference is forced. Otherwise there are $2^p-1$ choices in place
+of one.
+
+For completeness, the number of orders on the $a$ labels in which
+two given points are comparable with nothing in between is $G(a-1,1)$.
+Fix one direction $x<y$. With $o$ isolated, cyclically replace
+$(o,x,y)$ by $(x,y,o)$, making $x$ the isolated label as above. For
+any other point $u$ the pair of entries $(s(x,u),s(y,u))=(i,j)$
+becomes $(1+j-i,-i)$ at the two new distinguished points. The pair
+$(1,-1)$, expressing $x<u<y$, is exactly the one giving first entry
+$-1$. Thus the condition of having no intermediate point becomes the
+condition that the new lower point is minimal, with the upper point
+above it. Among the $G(a-1,1)$ orders with the lower point minimal,
+exactly half have the specified other point above it. Reverse the order
+on the remaining $a-1$ labels and complement the chosen upward closed
+subset to exchange the two halves. Allowing both directions proves the
+assertion.
+
+For three $7$-cycles there are only $23-3\cdot6=5$ labels after
+contraction. We take the $4{,}231$ orders on them and list the possible
+sets of differences for the three distinguished labels. A path through
+an undistinguished label again forces all differences. On a path
+through a distinguished label the differences for the long comparison
+must include the sums, modulo $7$, of the differences for the two
+short comparisons. These are precisely the conditions of transitivity.
+The count is $f_3=46{,}279{,}369$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source & Modulus & Residue of $P(23)$\\
+\midrule
+Signed Stirling transform & $23!/11!=647{,}647{,}525{,}324{,}800$ & $591{,}826{,}527{,}982{,}819$\\
+Two disjoint $5$-cycles & $5^2=25$ & $19$\\
+Three disjoint $7$-cycles & $7^3=343$ & $178$\\
+Two disjoint $11$-cycles & $11^2=121$ & $30$\\
+\bottomrule
+\end{tabular}
+\caption{Residues obtained from the counts on fewer points. The
+predictions use neither the table for twenty free labels nor the
+result for $P(23)$.}
+\label{tab:congruences}
+\end{table}
+
+The moduli in Table~\ref{tab:congruences} have common factors. Taking
+their least common multiple, we obtain
+\[
+ P(23)\equiv26{,}497{,}727{,}540{,}974{,}819
+       \pmod{49{,}868{,}859{,}450{,}009{,}600},
+\]
+in agreement with the value calculated from the table.
+
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:totals} gives the totals obtained from the table for
+twenty free labels. In particular the number of orders with exactly
+seven minimal points, the last missing summand in
+Figure~\ref{fig:layers}, is
+\[
+ L(23,7)=\frac{23}{7}A_6(22)
+ =56089120344553051715833126222624092868106332223979543.
+\]
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+$m$ & $A_m(22)$\\
+\midrule
+$2$ & $9532333438668631637422685836286045915700315524617029$\\
+$3$ & $25766925511206234156443461226832368549124322551099660$\\
+$4$ & $37406469151881552929601883817936526227186594809399845$\\
+$5$ & $32042978769285845368249581072032024527378988967471762$\\
+$6$ & $17070601843994407043949212328624723916380188068167687$\\
+$7$ & $5814161463462281853521886541531929992277845068647696$\\
+\bottomrule
+\end{tabular}
+\caption{Numbers of ways of choosing an $m$-element antichain in a
+poset on twenty-two labeled points, summed over all such posets.}
+\label{tab:totals}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}rr@{}}
+\toprule
+$k$ & $L(23,k)$\\
+\midrule
+$1$ & $1645786265375013742937324881112569355909220619095969$\\
+$2$ & $18103648919125151172310573692238262915001426810055659$\\
+\addlinespace[3pt]
+$3$ & $73081223029792842553573924744859685353702419022063889$\\
+$4$ & $148159821689435846399549902054286119157464854668823045$\\
+$5$ & $172069758098655143476168665562508020645058336123239287$\\
+$6$ & $122831418615595740578290060776122760688286124375308421$\\
+$7$ & $56089120344553051715833126222624092868106332223979543$\\
+\addlinespace[3pt]
+$8$ & $16715714207454060328875423806904298727798804572362126$\\
+\addlinespace[3pt]
+$9$ & $3263212708698852518138284078767643335061423577575770$\\
+$10$ & $411874413410266096481960291346237017726585342810238$\\
+$11$ & $32506776741302099507544964842333068019239643196842$\\
+$12$ & $1508780195793393941350869387288555140626599416202$\\
+$13$ & $37185843637876780702977692090957542776286589358$\\
+$14$ & $415735091938311098237654208629015126101638570$\\
+$15$ & $1713252341069881537902791436251985915093006$\\
+$16$ & $2110566686680493479524295479005539610103$\\
+$17$ & $660577682746310973930259337887633341$\\
+$18$ & $47046932603951863359111654353727$\\
+$19$ & $705402533746879339236880245$\\
+$20$ & $2081675904031462911249$\\
+$21$ & $1117996583712459$\\
+$22$ & $96468969$\\
+$23$ & $1$\\
+\midrule
+$P(23)$ & $612405631452327157459081235576047468223084104342818019$\\
+\bottomrule
+\end{tabular}
+\caption{The labeled posets on twenty-three points according to the
+number $k$ of minimal points. The entry for $k=8$ is common to the two
+calculations and is included once in the sum.}
+\label{tab:layers}
+\end{table}
+
+The largest of the twenty-three summands in Table~\ref{tab:layers} is
+the one with five minimal points, accounting for about $28.1\%$ of the
+total. At the other end of the table, the entry for $k=22$ can be read
+off directly. Choose the one point which is not minimal, and below it
+put any nonempty subset of the other twenty-two. This gives
+$23(2^{22}-1)=96{,}468{,}969$.
+
+Adding the entries gives
+\[
+ P(23)=\Pthree.
+\]
+To apply~\eqref{eq:stirling} we calculate $S(n,k)$ by
+$S(n,k)=S(n-1,k-1)+kS(n-1,k)$, starting with $S(0,0)=1$.
+The last point forms a block by itself or joins one of the $k$ blocks
+already present. The partitions with fewer than twenty-three blocks
+give
+\[
+ T(23)-P(23)=\topoffset.
+\]
+Thus the number of labeled topologies on twenty-three points is
+\[
+ T(23)=\Tthree.
+\]
+
+\section{Concluding remarks}
+
+In the calculation of $P(22)$ it was enough to know how many orders
+there were in each row. For $P(23)$ we used the same seven classes,
+keeping separate the contributions according to the number of points
+above and below a specified point of the center. The example with
+$7{,}009$ orders illustrates why the distinction matters. The two lists
+have the same sum and the same first moment. They already differ in
+the number of orders in which both other points of the center are above
+or below the specified one.
+
+The calculation gives one summand more than was needed. For twenty-four
+points the sums over posets on at most fifteen points would start with
+nine minimal points. The preceding eight summands would require
+$A_0(23)$ through $A_7(23)$, so the same two lists would suffice, now
+with twenty-one free labels. For twenty-five points the corresponding
+calculation reaches $A_8(24)$. In~\eqref{eq:expansion} the division
+$4+4$ then occurs for the first time.
+
+\section*{Acknowledgments}
+I thank Lara Selles for her collaboration in this work.
+
+\section*{Data availability}
+
+The table, the programs and the source of this paper are in the
+\href{https://github.com/Rafael-Ayala/posets-and-topologies/tree/main/23}{folder
+for twenty-three points} of
+\url{https://github.com/Rafael-Ayala/posets-and-topologies}.
+The program \path{scripts/verify_table.py} reads \path{data/W23.tsv}
+and reconstructs Tables~\ref{tab:totals} and~\ref{tab:layers} and
+the two final counts. The examples are repeated in
+\path{src/worked_examples.py}. The programs
+\path{scripts/verify_previous.py}, \path{scripts/verify_recovery.py}
+and \path{scripts/verify_congruences.py} check respectively the
+calculation from the preceding table, the deductions of
+Section~\ref{sec:recovery} and the congruences of
+Table~\ref{tab:congruences}.
+
+We used Li's counting program~\cite{Li21} for the recurrence. A
+separate implementation in \path{src/blocks.cpp} evaluates individual
+rows and counts orders directly. The directory \path{verification}
+contains proofs in Lean~4, including Proposition~\ref{prop:local}, and
+an arithmetic certificate for the two counts. The latter starts from
+the three frequency tables~\eqref{eq:bins}, the earlier counts and
+the sums of powers of the numbers of downward closed sets. The
+enumeration of orders and the extraction of these inputs from the
+tables are separate from the certificate.
+
+\appendix
+\section{The deletion rule}\label{sec:appendix}
+
+After a deletion the ends of a directed path may have no arrow between
+them. We check that the rule~\eqref{eq:delete} leaves only the tests
+on triangles whose three pairs still have possible arrows.
+
+We use two properties. First, the points are
+partitioned into classes, with both directions available inside a class.
+Between two different classes all arrows go in one direction or there
+are none, and the classes can be ordered so that all these arrows go
+forwards. Second, if the first and last points of a directed path are
+joined by a forward arrow, all the forward arrows between distinct
+points of the path are present. Both properties hold initially by
+inclusion of the subsets. In particular, on a triangle a directed
+path of length two always has its forward arrow between the ends.
+Indeed, if only the reverse arrow were present, the three points would
+have to be in the same class.
+
+Let $v,A,B,E,F$ be as in~\eqref{eq:delete}. The tests at $v$ give
+exactly the three rules there. An arrow in the third group is forced
+when the pair is present, and any available reverse arrow is forbidden
+by the first two rules. In each old class the new classes occur in
+the order $E$, neither, $F$, with empty parts omitted. This proves
+preservation of the first property.
+
+For the second property take a surviving path whose forward arrow
+between its ends also survives. All its forward arrows existed before
+the deletion. If an arrow from $i$ to $j$ on this list was removed
+by the first rule, then $i\in F$ and $j\in A\setminus F$. In the old
+graph the path from $v$ to $i$ and on to $j$ had the arrow $v\to j$.
+Thus the entire segment from $i$ to $j$ lies in $A$. Some consecutive
+arrow of the segment leaves $F$, which is impossible by the first rule.
+The second rule follows by reversal. For the third, replace the segment
+between $i\in E$ and $j\in F$ by $i\to v\to j$ in the old path.
+All points up to $i$ are in $B$ and all points from $j$ onwards in $A$,
+by applying the old property to the whole path. The second rule forces
+the initial point to belong to $E$, and the first forces the last to
+belong to $F$. The arrow between the ends would then have been removed
+by the third rule. The second property follows.
+
+It remains to check triangles away from $v$ that have lost a pair.
+When all three points are neighbors of $v$, selected arrows can go
+only forwards between the three parts $E$, neither, $F$. For instance
+an available arrow from a point of $F$ to a neighbor in neither part
+would put that neighbor in $A$, by the triangle with $v$, and the
+first rule forbids the arrow. The reverse argument applies at $E$.
+If a pair has disappeared, any two-step comparison requiring that pair
+can therefore only go from $E$ to $F$, and this comparison is forced.
+A forced arrow followed or preceded by another selected arrow likewise
+requires a comparison from $E$ to $F$.
+
+If the third point $w$ is not a neighbor of $v$, only the pair
+$i,j$ can be affected. For a forced $i\to j$ we had $i\to v\to j$.
+Possible arrows $w\to i$ and $w\to j$ would imply $w\to v$ by the
+path property. Likewise $j\to w$ and $i\to w$ would imply $v\to w$.
+Thus the forced arrow can only be the conclusion of a transitivity
+test. For an arrow $i\to j$ forbidden by the first rule, a path
+$i\to w\to j$ would imply $v\to w$ on using $v\to i$ and $v\to j$.
+The other forbidden case is the reverse. These exhaust the triangles
+which have lost a pair. Hence every selection counted on the smaller
+graph extends uniquely for the given $E,F$, and the restriction of
+every admissible selection is counted.
+
+\begingroup
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{ErneStege}
+M.~Ern\'e and K.~Stege, \emph{Counting finite posets and topologies},
+Order \textbf{8} (1991), 247--265.
+\bibitem{HeitzigReinhold}
+J.~Heitzig and J.~Reinhold, \emph{The number of unlabeled orders on fourteen
+elements}, Order \textbf{17} (2000), 333--341.
+\bibitem{BrinkmannMcKay}
+G.~Brinkmann and B.~D.~McKay, \emph{Posets on up to 16 points}, Order
+\textbf{19} (2002), 147--179.
+\bibitem{Ayala19}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 19
+points}, 2026, \href{https://arxiv.org/abs/2606.31526}{arXiv:2606.31526}.
+\bibitem{data19}
+R.~Ayala, \emph{Posets and topologies on 19 points}, code and data, 2026,
+\url{https://github.com/Rafael-Ayala/posets-and-topologies-19}.
+\bibitem{Ayala20}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 20
+points}, 2026, \href{https://arxiv.org/abs/2612.07927}{arXiv:2612.07927}.
+\bibitem{Jo20}
+S.~Jo, \emph{The number of labeled partial orders and topologies on 20 points},
+alphaXiv, 2026,
+\href{https://doi.org/10.83249/148k-cv33}{doi:10.83249/148k-cv33}.
+\bibitem{Li21}
+L.~Li, \emph{Labeled posets and topologies on 21 points}, code, proofs and
+tables, 2026, \url{https://github.com/LimLi0930/posets-and-topologies-21}.
+\bibitem{Ayala22}
+R.~Ayala, \emph{The number of labeled partial orders and topologies on 22
+points}, 2026, \url{https://github.com/Rafael-Ayala/posets-and-topologies-22}.
+\bibitem{Pach}
+P.~P.~Pach, M.~Pinsker, A.~Pongr\'acz and C.~Szab\'o,
+\emph{A new operation on partially ordered sets},
+\href{https://arxiv.org/abs/1208.3504}{arXiv:1208.3504}.
+\bibitem{Tuffal}
+G.~Tuffal, \emph{Congruences modulo $p^e$ des nombres $P(i,j,n)$ et
+$P'(i,j,n)$ et automorphismes des ordres sans jumeaux}, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24496521}{doi:10.5281/zenodo.24496521}.
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences},
+\url{https://oeis.org}, entries \texttt{A001035} and \texttt{A000798}.
+\end{thebibliography}
+\endgroup
+\end{document}
